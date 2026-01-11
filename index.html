@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flying Drone반 활동 계획</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. SETUP & RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f172a; /* Dark Slate Background */
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+            padding: 40px 0;
+            place-items: center;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* SLIDE CONTAINER GLOBAL */
+        .slide-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+            color: #f8fafc;
+            border: 1px solid #334155;
+        }
+
+        /* BACKGROUND ACCENTS (Common) */
+        .slide-container:not(#slide1)::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container:not(#slide1)::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(217, 70, 239, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        
+        h2 { font-size: 48px; margin-bottom: 30px; color: #38bdf8; }
+        h3 { font-size: 28px; margin-bottom: 15px; color: #a5f3fc; }
+        p, li { font-size: 20px; line-height: 1.6; color: #cbd5e1; }
+
+        .slide-title {
+            width: 100%;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* --- HERO SLIDE (SLIDE 1) STYLING --- */
+        #slide1 {
+            /* * [중요] 사용자가 업로드한 이미지를 사용하려면 아래 url(...) 부분을 변경하세요.
+             * 예: url('Gemini_Generated_Image_4a1kif4a1kif4a1k.jpg');
+             */
+            background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1506947411487-a56738267384?q=80&w=2664&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid #22d3ee;
+            box-shadow: 0 0 40px rgba(34, 211, 238, 0.2);
+        }
+
+        .hero-content {
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 110px;
+            font-weight: 900;
+            text-transform: uppercase;
+            /* Neon Gradient Text */
+            background: linear-gradient(to right, #ffffff 0%, #22d3ee 50%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.6));
+            animation: fadeInUp 1s ease-out forwards;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 50px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-tagline {
+            font-size: 24px;
+            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: 1px solid #334155;
+            display: inline-block;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            color: #22d3ee;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.8));
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        /* ------------------------------------ */
+
+        /* LAYOUTS */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        /* Tiled Icons */
+        .tiled-content {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            width: 100%;
+        }
+        .tile {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #475569;
+            border-radius: 16px;
+            flex: 1;
+            padding: 40px 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .tile:hover { transform: translateY(-10px); background: rgba(51, 65, 85, 0.7); }
+        .tile .icon { font-size: 60px; color: #22d3ee; margin-bottom: 25px; }
+
+        /* Two Column */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .content-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Images */
+        .image-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid #475569;
+            height: 400px;
+            width: 100%;
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Rounded Image Layout */
+        .rounded-image-layout .image-wrapper {
+            border-radius: 50%;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            border: 4px solid #22d3ee;
+        }
+
+        /* Bleed Image Right */
+        .slide-container.bleed-image-layout {
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+            align-items: stretch;
+        }
+        .slide-container.bleed-image-layout .content-container {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide-container.bleed-image-layout .image-container {
+            height: 100%;
+            width: 100%;
+        }
+        .slide-container.bleed-image-layout img.bleed-image-side {
+            width: 100%;
+            height: 100%;
+            max-height: 720px;
+            object-fit: cover;
+        }
+
+        /* Bullet Points */
+        .bullet-list ul { list-style: none; }
+        .bullet-list li {
+            margin-bottom: 20px;
+            padding-left: 35px;
+            position: relative;
+            font-size: 22px;
+        }
+        .bullet-list li i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: #e879f9;
+        }
+        
+        .session-detail h3 {
+            color: #22d3ee;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .session-detail p { margin-bottom: 25px; font-size: 19px; }
+
+        /* Q&A */
+        .qa-layout h2 { font-size: 100px; color: #22d3ee; }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: NEW Hero Title Slide -->
+<div class="slide-container" id="slide1">
+    <div class="hero-content">
+        <div class="hero-icon"><i class="fa-solid fa-plane-up"></i></div>
+        <h1 class="hero-title">FLYING<br>DRONE</h1>
+        <h2 class="hero-subtitle">플라잉 드론반</h2>
+        <div class="hero-tagline">중학교 1학년 | 10차시 프로젝트 활동 계획</div>
+    </div>
+</div>
+
+<!-- Slide 2: Curriculum Overview -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">10주 완성 로드맵</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>1단계: 기초 조종</h3>
+                <p>1~5차시<br>안전 교육, 호버링,<br>장애물 비행 및 드론 스포츠</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>2단계: 드론 코딩</h3>
+                <p>6~7차시<br>블록 코딩 기초,<br>자율 비행 미션 수행</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-camera-retro"></i></div>
+                <h3>3단계: 활용 및 진로</h3>
+                <p>8~10차시<br>항공 촬영, 진로 탐색,<br>레이싱 대회 및 수료</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Weeks 1-2 (Safety & Basics) -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">1-2차시: 첫 비행의 설렘</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="content-box">
+                <div class="session-detail">
+                    <h3><i class="fa-solid fa-shield-halved"></i> 1차시: Welcome & Safety</h3>
+                    <p>드론의 역사와 구조를 이해하고, 가장 중요한 <strong>항공 안전법</strong> 및 조종자 준수사항을 교육합니다. 기체 조립 및 페어링 실습을 진행합니다.</p>
+                </div>
+                <div class="session-detail">
+                    <h3><i class="fa-solid fa-helicopter"></i> 2차시: 호버링 마스터</h3>
+                    <p>조종기 모드(Mode 2)를 익히고, 드론을 제자리에 띄우는 <strong>호버링(Hovering)</strong> 기술을 연마합니다. 지정된 이착륙 패드에 정확히 착륙합니다.</p>
+                </div>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1506947411487-a56738267384?q=80&w=2664&auto=format&fit=crop" alt="학생이 드론 조종기를 들고 교육받는 모습">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Weeks 3-4 (Maneuvers) -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">3-4차시: 정밀 조종 훈련</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <ul class="bullet-list">
+                    <li><i class="fa-solid fa-check"></i> <strong>기본 기동:</strong> 전후좌우 이동(Pitch/Roll) 및 회전(Yaw) 훈련</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>공간 지각:</strong> 기수 방향(Heading) 인지 능력 향상</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>장애물 코스:</strong> 훌라후프 통과 및 고도 변화 비행</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>타임 어택:</strong> 장애물 코스 완주 시간 측정 게임</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <!-- 클릭 시 바로 재생되도록 allow 속성과 srcdoc 내 링크를 최적화했습니다 -->
+                <iframe width="100%" height="100%" 
+                    src="https://www.youtube.com/embed/kUKnp4bPywU" 
+                    srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black}a:hover span{color:#22d3ee}</style><a href='https://www.youtube.com/embed/kUKnp4bPywU?autoplay=1&mute=1' target='_self'><img src='https://img.youtube.com/vi/kUKnp4bPywU/maxresdefault.jpg' alt='DIY Drone Obstacle Course'><span>▶</span></a>"
+                    title="DIY Drone Obstacle Course" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Week 5 (Drone Soccer) - Bleed Layout -->
+<div class="slide-container bleed-image-layout" id="slide5">
+    <div class="content-container">
+        <h2 class="slide-title">5차시: 드론 스포츠</h2>
+        <div class="content-area">
+            <h3>Teamwork & Strategy</h3>
+            <p style="margin-bottom: 20px;">드론 축구는 탄성이 있는 가드를 장착한 드론을 골대에 넣어 승부를 겨루는 신개념 스포츠입니다.</p>
+            <p>팀을 나누어 전략을 세우고 협동심을 기르며, 드론 조종에 대한 흥미를 극대화할 수 있는 활동입니다.</p>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="http://googleusercontent.com/image_collection/image_retrieval/13617296153440413830" alt="드론 축구 경기 모습">
+    </div>
+</div>
+
+<!-- Slide 6: Weeks 6-7 (Coding) -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">6-7차시: 드론 코딩 & 자율 비행</h2>
+    <div class="content-area">
+        <div class="two-column">
+             <div class="content-box">
+                <div class="session-detail">
+                    <h3><i class="fa-solid fa-code"></i> 6차시: 블록 코딩 기초</h3>
+                    <p>스크래치나 엔트리를 활용하여 드론과 컴퓨터를 연결합니다. 순차 구조를 이해하고 기본적인 이착륙 코드를 작성합니다.</p>
+                </div>
+                <div class="session-detail">
+                    <h3><i class="fa-solid fa-robot"></i> 7차시: 자율 비행 미션</h3>
+                    <p>반복문과 조건문을 활용하여 자율 비행 알고리즘을 설계합니다. 센서를 이용해 장애물을 스스로 피하는 드론을 구현합니다.</p>
+                </div>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/2010648012122132713" alt="블록 코딩 화면과 드론">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Week 8 (Photography) -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">8차시: 하늘에서 본 세상</h2>
+    <div class="content-area">
+        <div class="two-column rounded-image-layout">
+            <div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/6564107695127836096" alt="드론으로 촬영한 아름다운 풍경">
+                </div>
+            </div>
+            <div>
+                <h3>항공 촬영 & 진로 탐색</h3>
+                <p>드론 카메라의 구도와 촬영 기법을 익히고, '항공샷 챌린지'를 진행합니다. 촬영 감독, 3D 매핑 전문가 등 드론 관련 미래 유망 직업에 대해 토의합니다.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Weeks 9-10 (Racing & Finale) - Bleed Layout -->
+<div class="slide-container bleed-image-layout" id="slide8">
+    <div class="content-container">
+        <h2 class="slide-title">9-10차시: 파이널 레이싱</h2>
+        <div class="content-area">
+            <h3>The Grand Finale</h3>
+            <p style="margin-bottom: 20px;">그동안 갈고닦은 조종 실력을 뽐내는 교내 드론 레이싱 대회를 개최합니다.</p>
+            <p>개인전 스피드 레이싱과 단체전 릴레이 비행을 통해 선의의 경쟁을 펼치며, 수료식을 통해 성취감을 고취시킵니다.</p>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="http://googleusercontent.com/image_collection/image_retrieval/4287821064096444387" alt="네온 불빛의 드론 레이싱 코스">
+    </div>
+</div>
+
+<!-- Slide 9: Safety First -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">핵심 안전 수칙 (Safety First)</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-triangle-exclamation"></i> <strong>프로펠러 주의:</strong> 회전하는 날개에 절대 손을 대지 않습니다.</li>
+                <li><i class="fa-solid fa-eye"></i> <strong>시야 확보:</strong> 드론은 항상 조종자의 시야 내에서 비행합니다.</li>
+                <li><i class="fa-solid fa-people-arrows"></i> <strong>거리 유지:</strong> 사람이나 동물 위로 비행하지 않습니다.</li>
+                <li><i class="fa-solid fa-battery-full"></i> <strong>배터리 관리:</strong> 배터리 팽창 여부를 확인하고 충전 시 자리를 비우지 않습니다.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Q&A -->
+<div class="slide-container" id="slide10">
+    <div class="qa-layout">
+        <h2>Q & A</h2>
+        <p>드론 동아리 활동에 대해 궁금한 점이 있으신가요?</p>
+        <div class="contact-info" style="margin-top: 50px; color: #94a3b8;">
+            <i class="fa-solid fa-envelope"></i> drone_edu@school.edu
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
